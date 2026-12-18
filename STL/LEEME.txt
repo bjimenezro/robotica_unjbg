@@ -1,0 +1,31 @@
+MANIPULADOR ROBÓTICO DE 4 GDL - PIEZAS PARA IMPRIMIR EN 3D
+Curso de Robótica · ESIS · UNJBG · 2026
+
+Unidades: milímetros. Material: PLA o PETG.
+
+piezas_individuales/   Cada pieza por separado, acostada en posición de impresión.
+  00_Prueba_ajustes.stl          Imprimir primero: prueba de ventanas de servos y ejes.
+  01_Base.stl                    1 pieza (220 x 180 mm, relleno 40 %)
+  02_Acople_J1_28BYJ48.stl       1
+  03_Torreta.stl                 1 (relleno 40 %, soportes donde los pida el slicer)
+  04_Brazo.stl                   1
+  05_Antebrazo.stl               1
+  06_Muneca.stl                  1
+  07_Palma.stl                   1 (soportes donde los pida el slicer)
+  08_Pinon_m1.5_z16.stl          1 (capa 0.12-0.16 mm, relleno 50 %)
+  09_Dedo_A.stl                  1 (capa 0.12-0.16 mm, relleno 50 %)
+  10_Dedo_B.stl                  1 (capa 0.12-0.16 mm, relleno 50 %)
+  11 y 12_Retenedor_dedos_v2     2 (son iguales)
+
+placas_de_impresion/   Las mismas piezas ya acomodadas en la cama.
+  Placa_1_Base.stl
+  Placa_2_brazo_y_pinza.stl
+  Placa_3_retenedores_dedos_v2.stl
+
+opcional_horn_MG90S/   Solo si el servo MG90S vino sin brazo (horn).
+  Agujero a presión de 4.4, 4.6 o 4.8 mm (marcado con 1, 2 o 3 puntitos).
+
+potenciometro/   Soporte del potenciómetro del hombro (J2), para el control PID.
+
+Ajustes generales: capa 0.2 mm, 3 perímetros, relleno 25-30 %.
+El armado completo está en el Instructivo de armado (PDF), en la carpeta Docs.

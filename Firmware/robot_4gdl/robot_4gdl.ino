@@ -4,11 +4,11 @@
   ============================================================
   Mueve las 5 articulaciones con movimientos suaves (aceleracion y
   frenado) y recibe ordenes de dos formas, a la vez:
-    1) Por USB (Monitor Serie o la pagina interfaz_robot.html en Chrome/Edge)
+    1) Por USB (Monitor Serie o la pagina Web/interfaz_robot.html en Chrome/Edge)
     2) Por WiFi: el NodeMCU crea la red "Robot4GDL"; conectate y abre
        http://192.168.4.1  (no necesita internet ni router)
 
-  Cableado (el mismo de cableado.html y de las pruebas):
+  Cableado (el mismo del instructivo de armado y de las pruebas):
     J2 hombro MG99  -> D1      J3 codo MG99   -> D2
     J4 muneca MG90S -> D3      Pinza SG90     -> D4
     J1 base 28BYJ-48 + ULN2003: IN1 D5, IN2 D6, IN3 D7, IN4 D0
@@ -372,7 +372,7 @@ int leerNumeros(const String &s, float *out, int maxN) {
   return n;
 }
 
-// ---------- Cinematica inversa (tabla DH de dinamica/resultados) ----------
+// ---------- Cinematica inversa (tabla DH: ver Docs/poster_A0.pdf) ----------
 //  i  theta      d     a    alpha
 //  1  q1 + 0     100   0    90
 //  2  q2 + 90    0     150  0

@@ -1,4 +1,8 @@
-<!doctype html>
+// Pagina de control servida por el NodeMCU en http://192.168.4.1
+// Generado a partir de Web/interfaz_robot.html: si cambias la pagina, vuelve a copiarla aqui.
+#pragma once
+#include <pgmspace.h>
+const char INTERFAZ_HTML[] PROGMEM = R"HTML(<!doctype html>
 <html lang="es">
 <head>
 <meta charset="utf-8">
@@ -198,7 +202,7 @@ kbd{font-family:var(--mono);font-size:.75rem;border:1px solid var(--line);border
 
 <script>
 "use strict";
-// ---------------- Geometría (mm) y pose de inicio: tabla DH de dinamica/resultados ----------------
+// ---------------- Geometría (mm) y pose de inicio: tabla DH: ver Docs/poster_A0.pdf ----------------
 // i  θi          di    ai   αi
 // 1  q1 + 0°     100   0    90°
 // 2  q2 + 90°    0     150  0
@@ -773,3 +777,4 @@ dibujar();
 </script>
 </body>
 </html>
+)HTML";

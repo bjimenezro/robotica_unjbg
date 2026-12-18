@@ -1,18 +1,22 @@
 # Control del manipulador 4 GDL
 
-Tres archivos:
+Brazo robótico de 4 grados de libertad más pinza, impreso en 3D y controlado desde una página web por USB o WiFi.
 
-| Archivo | Qué es |
+## Estructura
+
+| Carpeta | Contenido |
 |---|---|
-| `robot_4gdl/robot_4gdl.ino` | Programa final para el NodeMCU (mueve los 5 motores). |
-| `robot_4gdl/interfaz_html.h` | La misma interfaz, guardada dentro del NodeMCU para usarla por WiFi. No se toca. |
-| `interfaz_robot.html` | Interfaz para la PC. Se abre con doble clic, no necesita internet ni instalar nada. |
+| [`STL/`](STL/) | Piezas para imprimir en 3D: individuales, placas de impresión, horns opcionales y soporte del potenciómetro. Ver [`STL/LEEME.txt`](STL/LEEME.txt). |
+| [`Web/`](Web/) | `interfaz_robot.html`: interfaz para la PC. Se abre con doble clic, no necesita internet ni instalar nada. |
+| [`Firmware/`](Firmware/) | `robot_4gdl/robot_4gdl.ino`: programa final para el NodeMCU (mueve los 5 motores). `robot_4gdl/interfaz_html.h`: copia de la interfaz que el NodeMCU sirve por WiFi. |
+| [`Docs/`](Docs/) | [Instructivo de armado](Docs/Instructivo_armado_manipulador_4GDL.pdf) (materiales y procedimiento), [póster](Docs/poster_A0.pdf) e imágenes. |
+| [`Video/`](Video/) | Video de demostración: robot real y pantalla de la computadora. |
 
-Usa los mismos pines que `cableado.html` y las pruebas: J2 hombro D1, J3 codo D2, J4 muñeca D3, pinza D4 y stepper de la base en D5, D6, D7 y D0.
+Usa los mismos pines que el [instructivo de armado](Docs/Instructivo_armado_manipulador_4GDL.pdf) (sección 7) y las pruebas: J2 hombro D1, J3 codo D2, J4 muñeca D3, pinza D4 y stepper de la base en D5, D6, D7 y D0.
 
 ## 1. Cargar el programa
 
-1. Abre `robot_4gdl/robot_4gdl.ino` en Arduino IDE. Tienen que estar los dos archivos en la misma carpeta `robot_4gdl` (el IDE muestra dos pestañas).
+1. Abre `Firmware/robot_4gdl/robot_4gdl.ino` en Arduino IDE. Tienen que estar los dos archivos en la misma carpeta `robot_4gdl` (el IDE muestra dos pestañas).
 2. Placa **NodeMCU 1.0 (ESP-12E Module)**, igual que en las pruebas.
 3. Arriba del archivo, en **CALIBRACIÓN**, copia los valores que anotaste en las pruebas:
    - `PULSO_MIN` y `PULSO_MAX` de cada servo.
@@ -24,7 +28,7 @@ Usa los mismos pines que `cableado.html` y las pruebas: J2 hombro D1, J3 codo D2
 
 1. Pon el brazo **a mano en la pose de inicio** (la de las bocinas montadas con el servo en 90°). Al encender, los servos saltan a esa pose y la base toma como cero la posición en la que esté.
 2. Enciende la fuente y luego conecta el USB.
-3. Abre `interfaz_robot.html` en **Chrome o Edge** y pulsa **Conectar por USB**. Elige el puerto del NodeMCU. Cierra antes el Monitor Serie de Arduino, porque los dos no pueden usar el puerto a la vez.
+3. Abre `Web/interfaz_robot.html` en **Chrome o Edge** y pulsa **Conectar por USB**. Elige el puerto del NodeMCU. Cierra antes el Monitor Serie de Arduino, porque los dos no pueden usar el puerto a la vez.
 4. Baja la velocidad al 30 % y mueve cada articulación de a poco con su barra.
 
 ### Revisar el sentido de giro
@@ -44,7 +48,7 @@ Si alguna gira al revés, cambia su `invertir` a `true` (para J1, `J1_INVERTIR`)
 - **Voltear vista lateral**: la vista lateral muestra el robot visto desde el lado del brazo que apunta a la izquierda. Si la miras desde el otro lado, pulsa este botón. La elección se recuerda en el navegador.
 - **PARAR** (o la tecla `Esc`): se detiene donde está.
 - **Soltar motores**: quita la fuerza a todos. El brazo cae, así que sostenlo antes.
-- **Ir a un punto**: escribe X, Y y Z en mm de la **punta de la pinza** y su inclinación (−90° es hacia abajo). La interfaz calcula J1 a J4 con la tabla DH (`dinamica/resultados/tabla_DH.csv`) y mueve todo a la vez. Si el punto no se alcanza, o alguna articulación tendría que pasar de ±90°, avisa y no mueve nada. También puedes hacer clic en la vista lateral. Una cruz roja en la vista superior marca el punto pedido.
+- **Ir a un punto**: escribe X, Y y Z en mm de la **punta de la pinza** y su inclinación (−90° es hacia abajo). La interfaz calcula J1 a J4 con la tabla DH (está en el [póster](Docs/poster_A0.pdf)) y mueve todo a la vez. Si el punto no se alcanza, o alguna articulación tendría que pasar de ±90°, avisa y no mueve nada. También puedes hacer clic en la vista lateral. Una cruz roja en la vista superior marca el punto pedido.
   - Origen: centro de la base, a nivel de la mesa. X hacia adelante (donde apunta el brazo en la pose de inicio), Z hacia arriba.
   - La pinza va corrida 90 mm hacia un costado del brazo (el `d4 = −90` de la tabla). Por eso, en la pose de inicio, la punta está en (130, 90, 128) y no en Y = 0. Tampoco se llega a puntos a menos de 90 mm del eje de la base.
 - **Secuencia**: lleva el brazo a una posición, pulsa **Guardar pose** y repite. Luego **Reproducir** las recorre en orden; cada movimiento hace que todas las articulaciones lleguen a la vez. La pausa (ms) de cada pose sirve para que la pinza termine de cerrar. Con **Exportar** guardas la secuencia en un archivo para otra PC.
@@ -55,7 +59,7 @@ Si alguna gira al revés, cambia su `invertir` a `true` (para J1, `J1_INVERTIR`)
 
 El NodeMCU crea su propia red WiFi. No hace falta router ni internet.
 
-1. Alimenta el NodeMCU por VIN (sin USB), como dice `cableado.html`.
+1. Alimenta el NodeMCU por VIN (sin USB), como dice el [instructivo de armado](Docs/Instructivo_armado_manipulador_4GDL.pdf) (sección 7).
 2. En la PC, conéctate a la red **Robot4GDL** con la clave **robot1234**.
 3. Abre **http://192.168.4.1** en cualquier navegador. Es la misma interfaz y se conecta sola.
 
@@ -90,9 +94,9 @@ Es un control en **cascada**: el PID del NodeMCU es el lazo externo (posición m
 
 Opcional: un condensador de 100 nF entre A0 y G, para menos ruido.
 
-Va por fuera del Brazo, con el eje frente al tornillo central del horn del hombro. Ver `potenciometro/pot_detalle.png`.
+Va por fuera del Brazo, con el eje frente al tornillo central del horn del hombro. Ver [`Docs/img/pot_detalle.png`](Docs/img/pot_detalle.png).
 
-- **Soporte:** imprime `potenciometro/Soporte_potenciometro_J2.stl` (PLA, 3 perímetros, 30 % de relleno, con el pie sobre la cama y sin soportes). El pie se pega sobre el disco de la torreta, con la columna en el borde del disco y centrada frente al hombro. Tiene 2 agujeros M3 por si prefieres atornillarlo.
+- **Soporte:** imprime `STL/potenciometro/Soporte_potenciometro_J2.stl` (PLA, 3 perímetros, 30 % de relleno, con el pie sobre la cama y sin soportes). El pie se pega sobre el disco de la torreta, con la columna en el borde del disco y centrada frente al hombro. Tiene 2 agujeros M3 por si prefieres atornillarlo.
 - **Potenciómetro:** la rosca pasa por el agujero alargado de la columna, el cuerpo queda afuera y la tuerca adentro. El agujero es alargado para subir o bajar ±2 mm hasta que el eje quede justo a la altura del tornillo del horn. Si el potenciómetro tiene una pestañita al lado de la rosca, dóblala o córtala con un alicate.
 - **Unión:** un trozo de manguerita de 2–3 cm une el eje del potenciómetro con el tornillo central del horn. Pégala con silicona caliente sobre el tornillo.
 - **Pose al montar:** brazo en la pose de inicio y perilla a la mitad de su giro.
