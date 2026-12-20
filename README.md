@@ -10,7 +10,7 @@ Brazo robótico de 4 grados de libertad más pinza, impreso en 3D y controlado d
 | [`Web/`](Web/) | `interfaz_robot.html`: interfaz para la PC. Se abre con doble clic, no necesita internet ni instalar nada. |
 | [`Firmware/`](Firmware/) | `robot_4gdl/robot_4gdl.ino`: programa final para el NodeMCU (mueve los 5 motores). `robot_4gdl/interfaz_html.h`: copia de la interfaz que el NodeMCU sirve por WiFi. |
 | [`Docs/`](Docs/) | [Instructivo de armado](Docs/Instructivo_armado_manipulador_4GDL.pdf) (materiales y procedimiento), [paper](Docs/Paper_manipulador_4GDL.pdf), [póster](Docs/poster_A0.pdf) e imágenes. |
-| [`Video/`](Video/) | Video de demostración: robot real y pantalla de la computadora. |
+| [`Video/`](Video/) | [Video de demostración](https://drive.google.com/drive/folders/1FJ_EJNlO2-S26IoaIOu9OjX7kVNU_t8Z) (en Google Drive): robot real y pantalla de la computadora. |
 
 Usa los mismos pines que el [instructivo de armado](Docs/Instructivo_armado_manipulador_4GDL.pdf) (sección 7) y las pruebas: J2 hombro D1, J3 codo D2, J4 muñeca D3, pinza D4 y stepper de la base en D5, D6, D7 y D0.
 
