@@ -1,5 +1,12 @@
 # Control del manipulador 4 GDL
 
+# Autores
+Benjhamy Enrri Jimenez Romero 2022-119048
+Diego Alonso Gutierrez Mamani 2022-1190
+Angel Ccopa Escobar           2022-1190
+Josué Alanoca                 2022-1190
+Marcos Huayna                 2022-1190
+
 Brazo robótico de 4 grados de libertad más pinza, impreso en 3D y controlado desde una página web por USB o WiFi.
 
 ## Estructura
